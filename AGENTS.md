@@ -67,12 +67,22 @@ When proposing or creating commits, **always** use this format. If there are mul
 
 ## Architecture
 
-The app follows the same layout as the reference Wallet app:
+The repo holds two apps with the same features: the Flutter app in `flutter/` and a native SwiftUI port in `swift/`. The Flutter app follows the same layout as the reference Wallet app:
 
-- `lib/main.dart` — bootstraps dependency injection, persisted preferences, and the biometric lock gate (no accounts: when biometric unlock is enabled the app locks on cold start and on resume).
-- `lib/router.dart` — `go_router` configuration; starts on the timer (`/`), no auth redirects.
-- `lib/core/` — cross-cutting code: `di/injection.dart` (`get_it` registrations), `locale/`, `theme/`, and `security/` `ChangeNotifier` controllers, `logger/`, `audio/`, `utils/`.
-- `lib/features/<feature>/` — `data/{datasources,repositories}`, `domain/{entities,repositories,usecases}`, `presentation/{bloc,cubit,pages}`. State management uses `flutter_bloc` (Cubit/Bloc); features: `timer`. All data is local (`SharedPreferences`); the app has no backend, accounts or sign-in.
-- `lib/pages/` — top-level screens (timer, modes, mode editor, settings, legal info).
-- `lib/widgets/` — reusable widgets (bottom sheets, timer display, developer info).
-- `lib/l10n/` — ARB files plus the generated `app_localizations*.dart` (`flutter gen-l10n`, see `l10n.yaml`).
+- `flutter/lib/main.dart` — bootstraps dependency injection, persisted preferences, and the biometric lock gate (no accounts: when biometric unlock is enabled the app locks on cold start and on resume).
+- `flutter/lib/router.dart` — `go_router` configuration; starts on the timer (`/`), no auth redirects.
+- `flutter/lib/core/` — cross-cutting code: `di/injection.dart` (`get_it` registrations), `locale/`, `theme/`, and `security/` `ChangeNotifier` controllers, `logger/`, `audio/`, `utils/`.
+- `flutter/lib/features/<feature>/` — `data/{datasources,repositories}`, `domain/{entities,repositories,usecases}`, `presentation/{bloc,cubit,pages}`. State management uses `flutter_bloc` (Cubit/Bloc); features: `timer`. All data is local (`SharedPreferences`); the app has no backend, accounts or sign-in.
+- `flutter/lib/pages/` — top-level screens (timer, modes, mode editor, settings, legal info).
+- `flutter/lib/widgets/` — reusable widgets (bottom sheets, timer display, developer info).
+- `flutter/lib/l10n/` — ARB files plus the generated `app_localizations*.dart` (`flutter gen-l10n`, see `l10n.yaml`).
+
+The SwiftUI app (`swift/`, iOS 26, Liquid Glass) is laid out as:
+
+- `swift/Packages/BoxingTimerCore` — pure Swift: `TimerMode`, presets, the `TimerEngine` state machine, `ModesStore` persistence and duration formatting. No UI; covered by Swift Testing (`swift test`).
+- `swift/BoxingTimer/App` — app entry, preferences (language, theme, Face ID lock), `TimerModel`/`ModesModel` observable models, sound player.
+- `swift/BoxingTimer/Features` — screens (`Timer`, `Modes`, `Settings`, `Info`).
+- `swift/BoxingTimer/Components` — shared views.
+- `swift/BoxingTimer/Resources` — assets, sounds and `Localizable.xcstrings`, generated from the Flutter `.arb` files by `swift/scripts/arb_to_xcstrings.py`.
+
+Keep behavior and strings in sync between both apps.
