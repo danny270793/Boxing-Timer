@@ -1,26 +1,14 @@
 # Boxing Timer
 
-Round timer with local modes. No account or sign-in: all data (modes and preferences) stays on the device.
+Round timer with local modes (boxing, MMA and custom setups). No account or sign-in: all data (modes and preferences) stays on the device.
 
-Flutter **3.47.2** (see [`.tool-versions`](.tool-versions)). Package: `io.github.danny270793.boxingtimmer`.
+| Folder | App |
+|---|---|
+| [`flutter/`](flutter) | Original Flutter app (Android, iOS). See [flutter/readme.md](flutter/readme.md). |
+| [`swift/`](swift) | Native SwiftUI port for iOS 26 with the Liquid Glass design. See [swift/README.md](swift/README.md). |
 
-## Quick start
-
-```sh
-asdf exec flutter pub get
-asdf exec flutter run
-```
-
-## Documentation
-
-- [Run on an emulator or device](docs/getting-started.md)
-- [Sync Xcode and publish to the App Store](docs/app-store.md)
-- [Bump app version and Flutter SDK](docs/versioning.md)
+Both apps have the same features, presets and strings (the Swift strings are generated from the Flutter `.arb` files).
 
 ## Agents
 
 See [AGENTS.md](AGENTS.md) (Claude: [CLAUDE.md](CLAUDE.md)).
-
-## Deploy
-
-`./scripts/deploy.sh` builds a release APK and publishes it to Firebase App Distribution. Before the first run, copy `scripts/.env.deploy.example` to `scripts/.env.deploy` (gitignored), set `FIREBASE_GROUPS` to the tester group alias, and run `firebase login`. `--bump` raises the build number and `--dry-run` prints the commands without running them.
